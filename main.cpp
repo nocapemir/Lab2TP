@@ -90,7 +90,7 @@ int main() {
                 }
                 case 7: {
                     std::string filename;
-                    std::cout << "Введите имя текстового файла (например, text.txt): ";
+                    std::cout << "Введите имя текстового файла: ";
                     std::getline(std::cin, filename);
                     TextProcessor processor(filename);
                     processor.printDashSentences();

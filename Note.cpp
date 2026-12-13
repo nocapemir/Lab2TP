@@ -68,7 +68,7 @@ int NOTE::getMonth() const { return birthday_[1]; }
 int NOTE::getYear() const { return birthday_[2]; }
 
 void NOTE::edit() {
-    std::cout << "\n--- Редактирование записи: " << fullName_ << " ---\n";
+    std::cout << "\n    Редактирование записи: " << fullName_ << "\n";
     std::cout << "1. Изменить фамилию и имя\n";
     std::cout << "2. Изменить номер телефона\n";
     std::cout << "3. Изменить дату рождения\n";

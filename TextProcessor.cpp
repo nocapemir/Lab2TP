@@ -73,13 +73,25 @@ void TextProcessor::printDashSentences() const {
 
     std::stringstream sentenceStream;
     int count = 0;
+    bool hasContent = false;
 
     std::cout << "\nПредложения, начинающиеся с тире\n";
     for (size_t i = 0; i < text.size(); ++i) {
         char ch = text[i];
         sentenceStream << ch;
 
-        if (ch == '.' || ch == '!' || ch == '?') {
+        if (ch != ' ' && ch != '\t' && ch != '\n' && ch != '\r' &&
+            ch != '.' && ch != '!' && ch != '?') {
+            hasContent = true;
+        }
+
+        if (hasContent && (ch == '.' || ch == '!' || ch == '?')) {
+            while (i + 1 < text.size() &&
+                   (text[i + 1] == '.' || text[i + 1] == '!' || text[i + 1] == '?')) {
+                ++i;
+                sentenceStream << text[i];
+            }
+
             std::string sentence = sentenceStream.str();
             if (startsWithDash(sentence)) {
                 ++count;
@@ -91,6 +103,7 @@ void TextProcessor::printDashSentences() const {
             }
             sentenceStream.str("");
             sentenceStream.clear();
+            hasContent = false; 
         }
     }
 
